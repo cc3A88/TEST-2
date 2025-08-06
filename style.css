@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+:root {
+  --bg: #0b0c10;
+  --card-bg: rgba(16,20,28,0.8);
+  --neon: #00ffe7;
+  --neon-glow: rgba(0,255,231,0.6);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0; padding: 0;
+}
+
+/* 背景網格 */
+body {
+  background: var(--bg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 15px, rgba(0,255,231,0.03) 15px, rgba(0,255,231,0.03) 16px),
+    repeating-linear-gradient(90deg, transparent, transparent 15px, rgba(0,255,231,0.03) 15px, rgba(0,255,231,0.03) 16px);
+  color: var(--neon);
+  font-family: 'Orbitron', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* 倒數計時 */
+.timer-display {
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  color: var(--neon);
+}
+
+/* 科技掃描光束 */
+.app-container {
+  position: relative;
+  overflow: hidden;
+  width: 360px;
+  padding: 20px;
+  background: linear-gradient(135deg,#121618 0%,#1f262e 100%);
+  border: 1px solid var(--neon);
+  border-radius: 12px;
+  box-shadow: 0 0 20px var(--neon-glow);
+}
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(
+    120deg,
+    rgba(0,255,231,0)   0%,
+    rgba(0,255,231,0.08) 50%,
+    rgba(0,255,231,0)   100%
+  );
+  transform: rotate(45deg) translateX(-100%);
+  animation: tech-scan 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes tech-scan {
+  from { transform: rotate(45deg) translateX(-100%); }
+  to   { transform: rotate(45deg) translateX(100%);  }
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  text-shadow:
+    0 0 4px var(--neon-glow),
+    0 0 8px var(--neon-glow),
+    0 0 16px var(--neon);
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--neon);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 0 8px var(--neon-glow);
+}
+.card-title { font-size: 0.9rem; margin-bottom: 8px; }
+.card-content { font-size: 1rem; }
+.card-content ul { list-style: none; }
+.card-content li { margin: 4px 0; }
+
+.road-charts canvas {
+  display: block;
+  margin: 8px auto;
+  background: var(--card-bg);
+  border: 1px solid var(--neon);
+  border-radius: 8px;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+.neon-btn {
+  background: transparent;
+  border: 2px solid var(--neon);
+  color: var(--neon);
+  padding: 10px 0;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: relative;
+  transition: all .2s;
+  animation: neon-flicker 2s infinite alternate;
+}
+@keyframes neon-flicker {
+  0%   { box-shadow: 0 0 4px var(--neon-glow);  }
+  50%  { box-shadow: 0 0 12px var(--neon-glow); }
+  100% { box-shadow: 0 0 6px var(--neon-glow);  }
+}
+.neon-btn::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: var(--neon-glow);
+  filter: blur(8px);
+  opacity: 0;
+  transition: opacity .2s;
+  z-index: -1;
+  border-radius: inherit;
+}
+.neon-btn:hover::before { opacity: 1; }
+.neon-btn:hover { color: var(--bg); background: var(--neon); }
+.neon-btn.mini { font-size: .85rem; padding: 8px 0; }
+
+/* 試用到期遮罩 */
+.expired-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon);
+  font-size: 2rem;
+  z-index: 9999;
+}
